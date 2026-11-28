@@ -1,0 +1,66 @@
+MÉXICO DESCONECTADO — SITIO WEB INTERACTIVO
+Visualización de Datos | Entrega final, Módulo 4
+
+ARCHIVOS
+- index.html: estructura del sitio y copia de respaldo de los datos.
+- estilos.css: diseño, adaptación a celular y animaciones.
+- app.js: lectura del CSV, filtros, ondas proporcionales y tarjetas laterales.
+- datos_2024.csv: 32 registros tomados del CSV de la Entrega 4.1.
+
+CÓMO ABRIRLO EN TU COMPUTADORA
+1. Descomprime el ZIP y conserva los cuatro archivos juntos.
+2. Haz doble clic en index.html. La visualización funciona también sin conexión
+   gracias a la copia idéntica del CSV incluida en la página.
+3. Alternativamente, para probar exactamente la versión que se publicará,
+   abre esta carpeta en una terminal y ejecuta: python -m http.server 8000
+   Luego visita http://localhost:8000/ en el navegador.
+
+CÓMO PUBLICARLO EN GITHUB PAGES
+1. Inicia sesión en GitHub y crea un repositorio público nuevo.
+2. Sube index.html, estilos.css, app.js y datos_2024.csv a la raíz del repositorio.
+3. En Settings > Pages elige Deploy from a branch, selecciona main y /(root).
+4. Guarda. Cuando GitHub publique el sitio, encontrarás el enlace de Pages
+   en esa misma sección. Confirma que se abre desde una ventana privada.
+
+CÓMO PUBLICARLO EN VERCEL
+1. Importa el repositorio de GitHub que contiene los cuatro archivos.
+2. Crea el proyecto como sitio estático, sin comando de build.
+3. Publícalo y comprueba las interacciones en la URL pública.
+
+FUENTE DE DATOS
+Dataset original aportado por el estudiante, Entrega 4.1:
+32 entidades, porcentaje de hogares con internet, año 2024 y Altura_barra_PX.
+La única modificación al CSV recibido es quitar el espacio al final del encabezado Estado.
+El código valida que existan 32 registros, que sean de 2024 y que las alturas
+sean proporcionales a los porcentajes.
+
+LEYENDA
+- Turquesa: porcentaje >= 80.
+- Amarillo: 60 <= porcentaje < 80.
+- Coral: porcentaje < 60.
+Estos cortes son categorías de diseño, no clasificaciones oficiales del INEGI.
+El diámetro exterior de cada onda toma la escala del campo Altura_barra_PX.
+Los anillos interiores son recursos simbólicos, no variables adicionales.
+
+POR PUBLICAR
+El ZIP es el sitio terminado para revisión local. No se ha publicado todavía
+un enlace en GitHub Pages o Vercel: esa acción debe hacerse desde tu cuenta.
+
+ANTES DE LA ENTREGA
+- Verifica el sitio en computadora y celular.
+- Comprueba que el enlace público abra en ventana privada.
+- Guarda el prompt maestro y las correcciones solicitadas para la memoria final.
+- Incluye la justificación semiótica y el enlace público en el portal.
+
+ACTUALIZACIÓN V2 — 28 NOV 2026
+- Se añadieron guías circulares punteadas, siempre con el mismo diámetro
+  correspondiente al máximo del CSV (84.4%).
+- La onda coloreada se renderiza con un diámetro exacto calculado como
+  Altura_barra_PX del estado / Altura_barra_PX máxima. No se exageran diferencias.
+- Cada tarjeta muestra adicionalmente la diferencia en puntos porcentuales frente al máximo.
+- Mejora visual en móviles y panel lateral sin alterar CSV ni las reglas de color.
+
+ACTUALIZACIÓN V4 — 28 NOV 2026
+- Cinco anillos concéntricos por estado (en lugar de seis).
+- Se mantuvieron los diámetros exteriores proporcionales y la referencia punteada.
+- No se modificaron los datos originales, filtros ni tarjetas de detalle.

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111d">
+  <meta name="description" content="México desconectado: una visualización interactiva de los porcentajes de hogares con internet en las 32 entidades de México durante 2024.">
+  <title>México desconectado · Ondas de conexión</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="skip-link" href="#explorar">Ir a la visualización</a>
+  <div class="page-grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="shell nav-inner">
+      <a href="#inicio" class="brand" aria-label="México desconectado — volver al inicio">
+        <span class="brand-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">MÉXICO<span class="brand-accent">.</span>DESCONECTADO</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#explorar">Explorar</a>
+        <a href="#metodologia">Cómo leerlo</a>
+        <a href="#fuentes">Fuentes</a>
+      </nav>
+      <span class="header-chip"><span class="online-dot"></span> ENDUTIH · 2024</span>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="line"></span> UNA HISTORIA CONTADA CON DATOS</p>
+        <h1 id="hero-title">México<br><span>desconectado<span class="period">.</span></span></h1>
+        <p class="hero-lead">La conexión a internet no llega igual a todos los hogares. Descubre cómo cambian las posibilidades de conexión entre los 32 estados de México.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#explorar">Explorar las ondas <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#metodologia">Entender la visualización <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-footnote"><span class="outline-dot"></span> Porcentaje de hogares con internet · 2024</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit-backdrop"></div>
+        <div class="hero-orbit hero-orbit-1"></div>
+        <div class="hero-orbit hero-orbit-2"></div>
+        <div class="hero-orbit hero-orbit-3"></div>
+        <div class="hero-orbit hero-orbit-4"></div>
+        <div class="hero-orbit hero-orbit-5"></div>
+        <div class="hero-beacon"><span></span></div>
+        <span class="orbit-caption orbit-caption-top">SEÑALES QUE CONECTAN</span>
+        <span class="orbit-caption orbit-caption-bottom">SEÑALES QUE NO LLEGAN</span>
+      </div>
+    </section>
+
+    <section class="metrics-section" aria-label="Resumen del conjunto de datos">
+      <div class="shell metrics-grid">
+        <article class="metric-block">
+          <span class="metric-index">01 / MÁXIMO</span>
+          <strong class="metric-number" id="stat-max">—</strong>
+          <p id="stat-max-name">Hogares conectados: máximo registrado</p>
+        </article>
+        <article class="metric-block">
+          <span class="metric-index">02 / MÍNIMO</span>
+          <strong class="metric-number" id="stat-min">—</strong>
+          <p id="stat-min-name">Hogares conectados: mínimo registrado</p>
+        </article>
+        <article class="metric-block">
+          <span class="metric-index">03 / BRECHA ENTRE EXTREMOS</span>
+          <strong class="metric-number" id="stat-gap">—</strong>
+          <p>Diferencia entre el valor mayor y el menor del CSV</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="explorar" class="explore-section shell" aria-labelledby="explore-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="line"></span> 01 — EXPLORA LOS DATOS</p>
+          <h2 id="explore-title">32 estados.<br><em>32 señales distintas.</em></h2>
+          <p class="section-description">Cada onda representa una entidad. Su diámetro muestra, en proporción exacta, el porcentaje de hogares con internet. Selecciona una señal para descubrir su dato.</p>
+        </div>
+        <aside class="compact-legend" aria-label="Leyenda rápida de colores">
+          <p class="legend-title">RANGOS DE CONECTIVIDAD <span class="tiny-asterisk">*</span></p>
+          <div><span class="legend-swatch high"></span><span>80% o más</span></div>
+          <div><span class="legend-swatch mid"></span><span>60% a menos de 80%</span></div>
+          <div><span class="legend-swatch low"></span><span>Menos de 60%</span></div>
+          <div class="legend-reference"><span class="legend-guide" aria-hidden="true"></span><span>Contorno punteado: referencia fija del máximo (84.4%). La onda de color conserva el diámetro proporcional del CSV.</span></div>
+          <p class="legend-caveat">* Categorías visuales del proyecto, no oficiales del INEGI.</p>
+        </aside>
+      </div>
+
+      <div class="explorer-frame">
+        <div class="explorer-toolbar">
+          <div class="filter-tabs" role="group" aria-label="Filtrar por porcentaje de conectividad">
+            <button class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true">Todos <span id="count-all">32</span></button>
+            <button class="filter-pill" type="button" data-filter="high" aria-pressed="false">Alta <span id="count-high">—</span></button>
+            <button class="filter-pill" type="button" data-filter="mid" aria-pressed="false">Intermedia <span id="count-mid">—</span></button>
+            <button class="filter-pill" type="button" data-filter="low" aria-pressed="false">Baja <span id="count-low">—</span></button>
+          </div>
+          <div class="tool-inputs">
+            <label class="search-wrap">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span class="sr-only">Buscar entidad</span>
+              <input id="search-states" type="search" autocomplete="off" placeholder="Buscar estado..." aria-label="Buscar estado">
+            </label>
+            <label class="sort-wrap"><span class="sr-only">Ordenar señales</span>
+              <select id="sort-states" aria-label="Ordenar estados">
+                <option value="desc">Mayor a menor</option>
+                <option value="asc">Menor a mayor</option>
+                <option value="alpha">Por nombre</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="explorer-bar">
+          <p id="results-note" aria-live="polite">Cargando las señales...</p>
+          <p class="interaction-hint"><span class="hint-pulse"></span> Toca o haz clic en una onda</p>
+        </div>
+
+        <div id="waves-grid" class="waves-grid" aria-label="Visualización interactiva de los estados" aria-busy="true"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">◎</span>
+          <h3>No encontramos esa señal</h3>
+          <p>Prueba con otro nombre de estado o cambia el filtro.</p>
+          <button id="reset-filters" type="button" class="outline-btn">Ver los 32 estados</button>
+        </div>
+        <div class="explorer-bottom-note">Cada diámetro se calcula a partir de <code>Altura_barra_PX</code> del CSV. El círculo punteado representa el diámetro máximo de referencia (84.4%) en todas las tarjetas; los círculos interiores son simbólicos. Las diferencias pequeñas entre porcentajes producen diferencias pequeñas de diámetro, sin exagerarlas.</div>
+      </div>
+    </section>
+
+    <section class="reflection-section" aria-label="Una mirada humana a las cifras">
+      <div class="shell reflection-layout">
+        <p class="eyebrow"><span class="line"></span> 02 — DETRÁS DEL PORCENTAJE</p>
+        <blockquote>Detrás de cada número<br>hay <em>hogares</em> con distintas<br>posibilidades de conexión.</blockquote>
+        <p>La visualización muestra diferencias territoriales en el acceso a internet. No atribuye causas ni convierte porcentajes de hogares en cantidades de personas: invita a mirar con atención lo que mide cada señal.</p>
+      </div>
+    </section>
+
+    <section id="metodologia" class="method-section shell" aria-labelledby="method-title">
+      <p class="eyebrow"><span class="line"></span> 03 — APRENDE A LEER LAS ONDAS</p>
+      <h2 id="method-title">Una metáfora.<br><em>Medidas honestas.</em></h2>
+      <div class="method-grid">
+        <article class="method-card">
+          <div class="method-illustration mini-wave"><span></span><span></span><span></span><i></i></div>
+          <span class="method-num">01 / FORMA</span>
+          <h3>Una señal, un estado</h3>
+          <p>Las ondas concéntricas simbolizan la propagación de una conexión. Cada conjunto corresponde a una entidad federativa.</p>
+        </article>
+        <article class="method-card">
+          <div class="method-illustration method-ruler"><div class="ruler-line ruler-long"></div><div class="ruler-line ruler-short"></div><span>84.4%</span><span>50.7%</span></div>
+          <span class="method-num">02 / TAMAÑO</span>
+          <h3>Diámetro proporcional</h3>
+          <p>La escala procede de <code>Altura_barra_PX</code>. Cada onda se compara con el mismo círculo punteado de referencia máxima (84.4%). Si un porcentaje fuera el doble, su diámetro también sería el doble. No se compara el área.</p>
+        </article>
+        <article class="method-card">
+          <div class="method-illustration swatches"><span></span><span></span><span></span></div>
+          <span class="method-num">03 / COLOR</span>
+          <h3>Tres rangos de conexión</h3>
+          <p>Turquesa: 80% o más. Amarillo: 60% a menos de 80%. Coral: menos de 60%. Rangos definidos para esta pieza.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="fuentes" class="sources-section" aria-labelledby="sources-title">
+      <div class="shell sources-layout">
+        <div>
+          <p class="eyebrow"><span class="line"></span> 04 — TRAZABILIDAD</p>
+          <h2 id="sources-title">Datos reales.<br><em>Fuentes abiertas.</em></h2>
+          <p>Indicador: porcentaje de hogares con internet, no porcentaje de personas usuarias. Los valores corresponden a 2024 y provienen del CSV empleado en la investigación.</p>
+        </div>
+        <div class="source-links">
+          <a href="https://www.inegi.org.mx/programas/endutih/2024/" target="_blank" rel="noopener noreferrer"><span>01 · INEGI</span><strong>ENDUTIH 2024</strong><span class="source-arrow">↗</span></a>
+          <a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/endutih/ENDUTIH_24_RR.pdf" target="_blank" rel="noopener noreferrer"><span>02 · INEGI</span><strong>Reporte de resultados</strong><span class="source-arrow">↗</span></a>
+          <a href="https://sidof.segob.gob.mx/notas/docFuente/5785292" target="_blank" rel="noopener noreferrer"><span>03 · DOF</span><strong>Plan Nacional de Conectividad</strong><span class="source-arrow">↗</span></a>
+          <a href="datos_2024.csv" download><span>04 · DATOS UTILIZADOS</span><strong>Consultar CSV de 32 estados</strong><span class="source-arrow">↓</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <span class="brand-name">MÉXICO<span class="brand-accent">.</span>DESCONECTADO</span>
+    <span>Visualización interactiva · ENDUTIH 2024</span>
+    <a href="#inicio">Volver arriba ↑</a>
+  </footer>
+
+  <div class="details-overlay" id="details-overlay" hidden>
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <aside class="details-panel" id="details-panel" role="dialog" aria-modal="true" aria-labelledby="detail-state" tabindex="-1">
+      <div class="drawer-heading">
+        <span>DETALLE DE LA SEÑAL <span id="detail-count">01 / 32</span></span>
+        <button class="close-drawer" id="close-drawer" type="button" aria-label="Cerrar detalles">×</button>
+      </div>
+      <div class="drawer-wave-stage" id="detail-wave-stage"></div>
+      <span id="detail-category" class="category-chip">—</span>
+      <h2 id="detail-state">—</h2>
+      <div class="drawer-data"><strong id="detail-value">—</strong><span>de los hogares tenían internet en 2024</span></div>
+      <div class="drawer-separator"></div>
+      <p class="drawer-overline">QUÉ NOS DICE ESTA SEÑAL</p>
+      <p id="detail-context" class="drawer-context">—</p>
+      <dl class="drawer-specs">
+        <div><dt>Indicador</dt><dd>Hogares con internet</dd></div>
+        <div><dt>Año</dt><dd id="detail-year">2024</dd></div>
+        <div><dt>Altura de escala (CSV)</dt><dd id="detail-height">—</dd></div>
+      </dl>
+      <p class="drawer-caveat">La onda representa una proporción de hogares, no el número de personas conectadas.</p>
+      <div class="drawer-navigation">
+        <button id="prev-state" class="drawer-nav-btn" type="button">← Anterior</button>
+        <button id="next-state" class="drawer-nav-btn" type="button">Siguiente →</button>
+      </div>
+    </aside>
+  </div>
+  <noscript><p class="no-js">Esta visualización requiere JavaScript para mostrar las 32 ondas interactivas.</p></noscript>
+  <!-- Copia fiel de los registros del CSV para que el sitio también se pueda abrir mediante file:// sin servidor. -->
+  <script type="text/plain" id="csv-embedded">Estado,Hogares_con_internet_Pct,Anio,Altura_barra_PX
+Ciudad de México,84.4,2024,500
+Sonora,84.4,2024,500
+Nuevo León,83.7,2024,495.853
+Coahuila,83.1,2024,492.299
+Aguascalientes,82.4,2024,488.152
+Quintana Roo,82.3,2024,487.559
+Baja California,81.6,2024,483.412
+Jalisco,80.9,2024,479.265
+Baja California Sur,80.4,2024,476.303
+Querétaro,79.5,2024,470.972
+Sinaloa,78.9,2024,467.417
+Zacatecas,78.2,2024,463.27
+Chihuahua,77.6,2024,459.716
+Colima,77.1,2024,456.754
+Estado de México,76.7,2024,454.384
+Guanajuato,75.3,2024,446.09
+Tamaulipas,74.9,2024,443.72
+Morelos,74.4,2024,440.758
+Yucatán,73.9,2024,437.796
+Tabasco,71.7,2024,424.763
+Campeche,71.5,2024,423.578
+Hidalgo,70.2,2024,415.877
+Michoacán,67.7,2024,401.066
+Nayarit,66.9,2024,396.327
+San Luis Potosí,65.5,2024,388.033
+Veracruz,64,2024,379.147
+Durango,63.9,2024,378.555
+Puebla,61.8,2024,366.114
+Tlaxcala,61.5,2024,364.336
+Guerrero,58.9,2024,348.934
+Oaxaca,55.5,2024,328.791
+Chiapas,50.7,2024,300.355</script>
+  <script src="app.js" defer></script>
+</body>
+</html>
